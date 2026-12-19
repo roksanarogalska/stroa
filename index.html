@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHU Roksi – samochody z Japonii i części LPG</title>
+<meta name="claude:search" content="Strona firmy sprowadzającej samochody z Japonii i prowadzącej hurtownię części do instalacji gazowych LPG, w wersji polskiej i angielskiej. Zakładki z autami na sprzedaż, dostępnymi wkrótce z datą dostawy i sprzedanymi z datą sprzedaży, karta auta z ceną, opisem i galerią oraz przyciskami Zadzwoń i WhatsApp. Zakładka Autogaz z producentami i kontaktem, czarno-czerwony układ z japońskim słońcem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  Teksty strony mają dwie wersje: polską (tu, w HTML) i angielską (w app.js, w słowniku EN).
+  Element z data-t="klucz" dostaje tekst ze słownika po przełączeniu języka.
+-->
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#na-sprzedaz"><span class="sun" aria-hidden="true"></span><span id="logo-nazwa">PHU Roksi</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="#na-sprzedaz" data-nav="auta" data-t="navAuta">Samochody z Japonii</a>
+      <a href="#autogaz" data-nav="autogaz" data-t="navGaz">Autogaz</a>
+      <a href="#kontakt" data-nav="kontakt" data-t="navKontakt">Kontakt</a>
+      <button class="lang" id="lang" type="button" aria-label="English version">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Widok: samochody -->
+  <section id="v-auta" class="view">
+    <div class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <h1 data-t="heroH">Samochody prosto z&nbsp;Japonii</h1>
+          <p data-t="heroP">Klasyczne modele motoryzacji w stanie idealnym. Każde auto wybieramy z aukcji w Japonii, z arkuszem oceny i przejrzystą historią.</p>
+        </div>
+        <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="wrap" id="oferta">
+      <div class="tabs" role="tablist">
+        <a role="tab" href="#na-sprzedaz" data-tab="sprzedaz"><span data-t="tabSprzedaz">Na sprzedaż</span> <b id="c-sprzedaz"></b></a>
+        <a role="tab" href="#wkrotce" data-tab="wkrotce"><span data-t="tabWkrotce">Dostępne wkrótce</span> <b id="c-wkrotce"></b></a>
+        <a role="tab" href="#sprzedane" data-tab="sprzedane"><span data-t="tabSprzedane">Sprzedane</span> <b id="c-sprzedane"></b></a>
+      </div>
+      <div class="tools">
+        <p id="tab-info" class="muted"></p>
+        <label class="sort"><span data-t="sortuj">Sortuj</span>
+          <select id="sort">
+            <option value="nowe" data-t="sNowe">Najnowsze roczniki</option>
+            <option value="tanie" data-t="sTanie">Cena rosnąco</option>
+            <option value="drogie" data-t="sDrogie">Cena malejąco</option>
+            <option value="przebieg" data-t="sPrzebieg">Najmniejszy przebieg</option>
+          </select>
+        </label>
+      </div>
+      <div id="lista" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Widok: szczegóły auta -->
+  <section id="v-auto" class="view" hidden>
+    <div class="wrap" id="auto"></div>
+  </section>
+
+  <!-- Widok: autogaz -->
+  <section id="v-autogaz" class="view" hidden>
+    <div class="wrap gas">
+      <div class="gas-main">
+        <h1 data-t="gazH">Hurtownia instalacji LPG</h1>
+        <p class="lead" data-t="gazP">Reduktory, wtryskiwacze, sterowniki, zbiorniki i zawory dla warsztatów i montażystów. Zamówienia telefoniczne i mailowe, dostawa na terenie całej Polski.</p>
+        <h2 data-t="gazProd">Producenci, których części sprzedajemy</h2>
+        <ul id="producenci" class="brands"></ul>
+      </div>
+      <aside class="card contact-card" id="kontakt-gaz"></aside>
+    </div>
+  </section>
+</main>
+
+<footer id="kontakt" class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-firma">
+      <p class="logo"><span class="sun" aria-hidden="true"></span><span id="f-nazwa"></span></p>
+      <p id="f-podtytul" class="foot-sub"></p>
+    </div>
+    <div>
+      <h2 data-t="kontaktH">Kontakt</h2>
+      <div id="kontakt-glowny"></div>
+    </div>
+  </div>
+  <p class="wrap copy" id="copy"></p>
+</footer>
+
+<script src="dane.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

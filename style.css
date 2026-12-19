@@ -1,0 +1,174 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121316);
+  --ink:light-dark(#141414,#f0efec);
+  --muted:light-dark(#5d5f63,#a4a6ab);
+  --line:light-dark(#e3e3e0,#2a2c31);
+  --card:light-dark(#ffffff,#1a1c20);
+  --soft:light-dark(#f4f3f0,#1a1c20);
+  --red:#c8102e;
+  --red-ink:light-dark(#b00d27,#ff5a6e);
+  --dark:#141518;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.muted{color:var(--muted);margin:0}
+.note{color:var(--muted);font-size:13px;margin:28px 0 48px}
+
+/* nagłówek */
+.top{position:sticky;top:0;z-index:10;background:var(--dark);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Archivo,sans-serif;text-decoration:none;margin:0}
+.sun{width:22px;height:22px;border-radius:50%;background:var(--red);flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:#ffffff14}
+.nav a[aria-current]{background:var(--red)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--dark);color:#fff}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding-block:28px 0}
+.hero-txt{padding-bottom:28px}
+.hero-txt p{color:#c9cacd;max-width:52ch;font-size:17px}
+.hero-art svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.hero-txt{padding-bottom:0}}
+
+/* zakładki */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px;border-bottom:2px solid var(--line)}
+.tabs a{text-decoration:none;font-weight:600;padding:12px 16px;min-height:44px;display:flex;gap:8px;align-items:center;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted)}
+.tabs a b{font-weight:600;font-size:13px;background:var(--soft);color:var(--ink);border-radius:20px;padding:1px 9px}
+.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.tabs a[aria-selected=true] b{background:var(--red);color:#fff}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+
+/* lista */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.car{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.car:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0000001f}
+.car .ph{position:relative;aspect-ratio:4/3;background:var(--soft)}
+.car .ph img,.car .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;background:var(--dark);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
+.badge.w{background:#e0a400;color:#141414}
+.badge.s{background:var(--red)}
+.car .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.car h3{margin:0}
+.car h3 small{display:block;font:500 14px Inter,sans-serif;color:var(--muted);margin-top:4px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.specs li{font-size:13px;background:var(--soft);padding:3px 9px;border-radius:6px}
+.price{font:800 24px Archivo,sans-serif;margin-top:auto;color:var(--red-ink)}
+.price.off{color:var(--muted);font-size:18px}
+.empty{padding:48px 0;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.car{transition:none}.car:hover{transform:none}}
+
+/* szczegóły */
+.back{display:inline-flex;align-items:center;min-height:44px;margin:16px 0 8px;font-weight:600;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.detail{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:56px}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
+.gal{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;background:var(--soft);scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3}
+.slides img,.slides svg{width:100%;height:100%;object-fit:cover;display:block}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#000000a0;color:#fff;font-size:22px;cursor:pointer}
+.gnav.p{left:10px}.gnav.n{right:10px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.thumbs button{flex:0 0 88px;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--soft)}
+.thumbs button[aria-current]{border-color:var(--red)}
+.thumbs img,.thumbs svg{width:100%;height:100%;object-fit:cover;display:block}
+.side .price{font-size:34px;margin:6px 0 16px}
+.side h1{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;margin:0}
+.kv dt,.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:600;text-align:right}
+
+.desc{margin-top:8px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:14px}
+
+/* autogaz */
+.gas-hero{background:var(--dark);color:#fff;padding:44px 0 40px}
+.gas-hero p{max-width:60ch;font-size:17px;margin:0;color:#c9cacd}
+.gas{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;padding-block:44px 64px;align-items:start}
+@media(max-width:860px){.gas{grid-template-columns:minmax(0,1fr)}}
+.brands{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.brands{grid-template-columns:minmax(0,1fr)}}
+.brands li{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+.brands strong{display:block;font:800 22px Archivo,sans-serif}
+.brands span{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.contact-card{border-top:4px solid var(--red)}
+
+/* stopka */
+.foot{background:var(--dark);color:#fff;padding:40px 0 20px}
+
+
+.foot .kv dt{color:#a4a6ab}.foot .kv dt,.foot .kv dd{border-color:#2a2c31}
+.muted-inv{color:#a4a6ab}
+.copy{color:#7d8086;font-size:13px;margin-top:28px}
+@media(max-width:480px){.kv dd{text-align:left}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{border:0;padding-bottom:0}}
+.side .when{margin:-8px 0 16px;font-size:17px}
+
+/* język */
+.lang{min-height:44px;min-width:48px;margin-left:6px;border:1px solid #ffffff40;background:transparent;color:#fff;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer}
+.lang:hover{border-color:#fff}
+
+/* zachęta pod danymi auta */
+.ask{margin-top:24px;padding-top:22px;border-top:2px solid var(--ink)}
+.ask h2{font-size:22px;margin-bottom:8px}
+.ask p{margin:0;color:var(--muted)}
+.ask-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:8px 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--red);text-align:center;line-height:1.2}
+.btn small{font-weight:500;font-size:13px;opacity:.9;margin-top:2px}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}.btn.line:hover{border-color:var(--ink)}
+@media(max-width:380px){.ask-btns{grid-template-columns:minmax(0,1fr)}}
+
+/* stopka: z lewej firma, z prawej kontakt */
+.foot{padding:56px 0 20px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px;align-items:start}
+@media(max-width:760px){.foot-in{grid-template-columns:minmax(0,1fr)}}
+.foot .logo{font-size:19px}
+.foot .sun{width:18px;height:18px}
+.foot-sub{color:#a4a6ab;font-size:14px;margin:8px 0 0;white-space:nowrap}
+.foot h2{font-size:17px;margin-bottom:4px}
+.foot .kv{font-size:15px}
+.foot .kv dt{color:#a4a6ab}
+.foot .kv dt,.foot .kv dd{border-color:#2a2c31;padding:7px 0}
+.kv a{text-decoration:none}
+.kv a:hover{text-decoration:underline}
+.kv a.small{display:block;font-weight:400;font-size:13px;color:#a4a6ab;text-decoration:underline;margin-top:2px}
+.kv dd.off{font-weight:400;color:#a4a6ab}
+.hint{font-size:13px;color:#a4a6ab;margin:14px 0 0}
+.contact-card h2{font-size:22px}
+.kv a.map{display:block;font-weight:400;font-size:13px;color:#a4a6ab;text-decoration:underline;margin-top:1px}
+.kv dd.nums a{display:block;padding:2px 0}
+.contact-card .kv dd{font-size:18px}
+.contact-card .kv dt{font-size:15px}
+.foot .hint{font-size:14px;margin-top:10px}
+@media(min-width:600px){.foot .hint{white-space:nowrap}}
+@media(max-width:400px){.foot-sub{white-space:normal}}
+/* autogaz: lewa kolumna opis + producenci, prawa kontakt */
+.gas-main .lead{font-size:17px;color:var(--muted);max-width:60ch;margin:0 0 36px}
+.gas-main h2{font-size:22px;margin-bottom:14px}
+#kontakt-gaz{position:sticky;top:88px}
+#kontakt-gaz h2{font-size:22px;margin-bottom:18px}
+.gc{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.gc span{font-size:14px;color:var(--muted)}
+.gc a{font-weight:700;font-size:19px;text-decoration:none}
+.gc a:hover{text-decoration:underline}
+@media(max-width:860px){#kontakt-gaz{position:static}}
